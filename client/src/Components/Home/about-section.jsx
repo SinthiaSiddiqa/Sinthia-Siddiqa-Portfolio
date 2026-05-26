@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from "react"
 import { motion, useAnimation, useInView } from "framer-motion"
-import { User, GraduationCap, Heart, Award, BookOpen, Code, Coffee, Moon, Sun } from "lucide-react"
+import { User, GraduationCap, Heart, Award, BookOpen, Code, Coffee } from "lucide-react"
 
 export function AboutSection() {
   const controls = useAnimation()
@@ -26,10 +26,6 @@ export function AboutSection() {
       document.documentElement.classList.remove("dark")
     }
   }, [isDark])
-
-  const toggleDarkMode = () => {
-    setIsDark(!isDark)
-  }
 
   const fadeIn = {
     hidden: { opacity: 0, y: 50 },
@@ -58,19 +54,17 @@ export function AboutSection() {
       ref={ref}
       className="py-24 px-4 relative overflow-hidden bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-800 transition-colors duration-500"
     >
-   
-
-      {/* Background pattern - same as hero section */}
+      {/* Background pattern */}
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMyMTIxMjEiIGZpbGwtb3BhY2l0eT0iMC4wNCI+PHBhdGggZD0iTTM2IDM0djJoLTJ2LTJoMnptMC00aDJ2MmgtMnYtMnptLTQgMHYyaC0ydi0yaDJ6bTIgMGgydjJoLTJ2LTJ6bS0yIDRoMnYyaC0ydi0yek0zNCAzMHYyaC0ydi0yaDJ6bTAtNHYyaC0ydi0yaDJ6bTQgMHYyaC0ydi0yaDJ6bTAgNHYyaC0ydi0yaDJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-50"></div>
 
-      {/* Gradient orbs - similar to hero section but with adjusted positions */}
+      {/* Gradient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-br from-rose-500/10 to-rose-500/5 rounded-full blur-3xl"></div>
         <div className="absolute bottom-1/3 right-1/4 w-64 h-64 bg-gradient-to-br from-yellow-500/10 to-pink-500/10 rounded-full blur-3xl"></div>
         <div className="absolute -bottom-40 left-1/3 w-96 h-96 bg-gradient-to-br from-blue-500/10 to-blue-500/5 rounded-full blur-3xl"></div>
       </div>
 
-      {/* Animated particles - similar to hero section */}
+      {/* Animated particles */}
       <div className="absolute inset-0">
         {[...Array(15)].map((_, i) => (
           <motion.div
@@ -119,7 +113,8 @@ export function AboutSection() {
           />
 
           <motion.p variants={item} className="text-lg text-center text-slate-600 dark:text-slate-400 max-w-2xl">
-            I'm passionate about technology, problem-solving, and creating delicious culinary experiences.
+            I'm a Computer Science and Engineering graduate, passionate about technology, frontend design, software
+            engineering, and creating meaningful digital experiences.
           </motion.p>
         </motion.div>
 
@@ -135,15 +130,21 @@ export function AboutSection() {
               </h3>
 
               <p className="text-lg mb-4 text-slate-700 dark:text-slate-300 leading-relaxed">
-                I'm a Computer Science and Engineering student with a passion for solving complex problems through
-                elegant code solutions. My journey in programming began with C and has since expanded to include various
-                languages and technologies.
+                I am a Computer Science and Engineering graduate from Daffodil International University. My BSc in CSE
+                graduation was completed on May 18, 2026, marking an important milestone in my academic and professional
+                journey.
               </p>
 
               <p className="text-lg mb-4 text-slate-700 dark:text-slate-300 leading-relaxed">
-                I focus on creating efficient, scalable solutions and continuously expanding my knowledge in the field
-                of computer science. I believe in the power of technology to transform lives and make the world a better
-                place.
+                My journey in programming began with C and gradually expanded into different programming languages,
+                frontend technologies, and software engineering practices. I enjoy solving real-world problems through
+                clean, efficient, and scalable code.
+              </p>
+
+              <p className="text-lg mb-4 text-slate-700 dark:text-slate-300 leading-relaxed">
+                I focus on building practical digital solutions while continuously improving my knowledge in computer
+                science, software engineering, frontend design, and modern web development. I believe technology can
+                create meaningful impact when it is used with creativity, discipline, and purpose.
               </p>
 
               <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -162,10 +163,9 @@ export function AboutSection() {
               <div className="grid grid-cols-2 gap-4">
                 <SkillBar skill="Problem Solving" percentage={90} color="rose" />
                 <SkillBar skill="Web Development" percentage={85} color="purple" />
-                <SkillBar skill="Data Structures" percentage={80} color="blue" />
-                <SkillBar skill="Algorithms" percentage={75} color="indigo" />
+                <SkillBar skill="Frontend Design" percentage={88} color="blue" />
+                <SkillBar skill="Software Engineering" percentage={82} color="indigo" />
                 <SkillBar skill="Cooking" percentage={95} color="amber" />
-                <SkillBar skill="Photography" percentage={70} color="emerald" />
               </div>
             </motion.div>
           </motion.div>
@@ -185,8 +185,8 @@ export function AboutSection() {
                 <TimelineItem
                   title="Bachelor of Science in Computer Science and Engineering"
                   place="Daffodil International University"
-                  date="2022 - Present"
-                  description="Focusing on algorithms, data structures, and software development. Maintaining a strong academic record while participating in coding competitions."
+                  date="Graduated on May 18, 2026"
+                  description="Completed BSc in CSE with a focus on programming, software development, frontend design, and practical problem-solving."
                 />
 
                 <TimelineItem
@@ -208,13 +208,12 @@ export function AboutSection() {
               </h3>
 
               <div className="flex flex-wrap gap-3">
-                <Badge icon={<Code />}>Data Structures</Badge>
-                <Badge icon={<Coffee />}>Algorithms</Badge>
                 <Badge>Web Development</Badge>
+                <Badge>Frontend Design</Badge>
+                <Badge>Software Engineering</Badge>
                 <Badge>Problem Solving</Badge>
-                <Badge>Competitive Programming</Badge>
                 <Badge>Cooking</Badge>
-                <Badge>Food Photography</Badge>
+                <Badge icon={<Coffee />}>Food & Culinary</Badge>
                 <Badge>Reading</Badge>
                 <Badge>Travel</Badge>
               </div>
@@ -290,4 +289,3 @@ function Badge({ children, icon }) {
     </motion.span>
   )
 }
-

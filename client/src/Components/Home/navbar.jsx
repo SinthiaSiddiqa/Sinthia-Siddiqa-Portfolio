@@ -13,17 +13,15 @@ export function Navbar() {
     { href: "#", label: "Home", icon: HomeIcon },
     { href: "#about", label: "About", icon: UserIcon },
     { href: "#skills", label: "Skills", icon: WrenchIcon },
-    { href: "#vlog", label: "Vlog", icon: VideoIcon },
     { href: "#projects", label: "Projects", icon: BriefcaseIcon },
+    { href: "#vlog", label: "Vlog", icon: VideoIcon },
     { href: "#contact", label: "Contact", icon: MailIcon },
   ]
 
   useEffect(() => {
     const handleScroll = () => {
-      // Check if page is scrolled
       setScrolled(window.scrollY > 20)
 
-      // Determine active section
       const sections = navLinks.map((link) => link.href.replace("#", "")).filter(Boolean)
 
       for (const section of sections.reverse()) {
@@ -37,21 +35,19 @@ export function Navbar() {
         }
       }
 
-      // If at the top, set Home as active
       if (window.scrollY < 100) {
         setActiveSection("")
       }
     }
 
     window.addEventListener("scroll", handleScroll)
-    handleScroll() // Initial check
+    handleScroll()
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
     }
   }, [])
 
-  // Handle smooth scrolling
   const handleLinkClick = (e, href) => {
     e.preventDefault()
     setIsOpen(false)
@@ -78,32 +74,13 @@ export function Navbar() {
       <div className="container mx-auto px-4 flex items-center justify-between">
         <a
           href="#"
-          className="flex items-center gap-2 text-xl font-bold"
+          className="flex items-center text-xl font-bold"
           onClick={(e) => handleLinkClick(e, "#")}
           aria-label="Go to home section"
         >
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-rose-500 to-blue-500 rounded-full blur-sm animate-pulse"></div>
-            <div className="relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-full p-1.5 border border-rose-200/20 dark:border-rose-500/20">
-              <svg
-                className="h-5 w-5 text-rose-500"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                ></path>
-              </svg>
-            </div>
-          </div>
           <div className="relative overflow-hidden">
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-blue-500 animate-gradient">
-              Sinthia
+              Sinthia Siddiqa
             </span>
             <motion.span
               className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-rose-500 to-blue-500"
@@ -137,8 +114,11 @@ export function Navbar() {
                 >
                   <span className="relative z-10">{link.label}</span>
                   <span
-                    className={`absolute inset-0 bg-gradient-to-r from-rose-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${isActive ? "opacity-100" : ""}`}
+                    className={`absolute inset-0 bg-gradient-to-r from-rose-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${
+                      isActive ? "opacity-100" : ""
+                    }`}
                   ></span>
+
                   {isActive && (
                     <motion.div
                       layoutId="navbar-indicator"
@@ -165,6 +145,7 @@ export function Navbar() {
             aria-expanded={isOpen}
           >
             <span className="absolute inset-0 bg-gradient-to-tr from-rose-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
+
             <span className="relative z-10 flex">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -182,12 +163,7 @@ export function Navbar() {
                       viewBox="0 0 24 24"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M6 18L18 6M6 6l12 12"
-                      ></path>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   ) : (
                     <svg
@@ -197,12 +173,7 @@ export function Navbar() {
                       viewBox="0 0 24 24"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M4 6h16M4 12h16M4 18h16"
-                      ></path>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
                   )}
                 </motion.div>
@@ -212,7 +183,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation - Improved Design */}
+      {/* Mobile Navigation */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -228,6 +199,7 @@ export function Navbar() {
                   const isActive =
                     (link.href === "#" && activeSection === "") ||
                     (link.href !== "#" && activeSection === link.href.replace("#", ""))
+
                   const Icon = link.icon
 
                   return (
@@ -262,6 +234,7 @@ export function Navbar() {
                             <Icon className="h-5 w-5 text-rose-500" />
                           </motion.div>
                         </div>
+
                         <span className="text-sm font-medium">{link.label}</span>
                       </a>
                     </motion.div>
@@ -278,6 +251,7 @@ export function Navbar() {
                 >
                   <span className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <span className="absolute -inset-x-full inset-y-0 w-[200%] bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-shimmer" />
+
                   <span className="relative z-10 flex items-center">
                     Get In Touch
                     <svg
@@ -287,12 +261,7 @@ export function Navbar() {
                       viewBox="0 0 24 24"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M14 5l7 7m0 0l-7 7m7-7H3"
-                      ></path>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </span>
                 </a>
@@ -305,7 +274,6 @@ export function Navbar() {
   )
 }
 
-// Icon components
 function HomeIcon({ className }) {
   return (
     <svg
@@ -412,4 +380,3 @@ function MailIcon({ className }) {
     </svg>
   )
 }
-

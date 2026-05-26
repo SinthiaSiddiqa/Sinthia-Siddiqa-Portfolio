@@ -1,4 +1,5 @@
 "use client"
+
 import { Navbar } from "./navbar"
 import { HeroSection } from "./hero-section"
 import { AboutSection } from "./about-section"
@@ -22,11 +23,11 @@ export default function Home() {
       {/* Skills Section */}
       <SkillsSection />
 
-      {/* Vlog Section */}
-      <VlogSection />
-
       {/* Projects Section */}
       <ProjectsSection />
+
+      {/* Vlog Section */}
+      <VlogSection />
 
       {/* Contact Section */}
       <ContactSection />
@@ -42,4 +43,3 @@ export default function Home() {
     </main>
   )
 }
-

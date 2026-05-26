@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useAnimation, useInView } from "framer-motion"
-import { ArrowRight, Github, Linkedin, Mail, Youtube, ChevronDown, Code, Utensils, Sparkles, Star } from "lucide-react"
+import { ArrowRight, Github, Linkedin, Mail, Youtube, ChevronDown, Code, Utensils, PlayCircle } from "lucide-react"
 import { ThemeToggle } from "./theme-toggle"
 import s from "../../images/s.jpg"
 
@@ -10,7 +10,12 @@ export function HeroSection() {
   const controls = useAnimation()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: false, amount: 0.3 })
-  const [theme, setTheme] = useState(localStorage.getItem("theme") === "dark" ? "dark" : "light")
+  const [theme, setTheme] = useState("light")
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme")
+    setTheme(savedTheme === "dark" ? "dark" : "light")
+  }, [])
 
   useEffect(() => {
     if (isInView) {
@@ -74,6 +79,7 @@ export function HeroSection() {
                 <stop offset="100%" stopColor="var(--color-background)" stopOpacity="0" />
               </radialGradient>
             </defs>
+
             <rect x="0" y="0" width="100%" height="100%" fill="url(#gradient1)" />
             <rect x="0" y="0" width="100%" height="100%" fill="url(#gradient2)" />
           </svg>
@@ -122,7 +128,6 @@ export function HeroSection() {
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
             >
-              {/* Custom hexagonal shape */}
               <div className="relative">
                 {/* Hexagon background */}
                 <div className="absolute inset-0 -z-10 animate-pulse">
@@ -134,6 +139,7 @@ export function HeroSection() {
                         <stop offset="100%" stopColor="var(--color-secondary)" stopOpacity="0.7" />
                       </linearGradient>
                     </defs>
+
                     <polygon
                       points="50,0 93.3,25 93.3,75 50,100 6.7,75 6.7,25"
                       fill="url(#hexGradient)"
@@ -149,6 +155,7 @@ export function HeroSection() {
                     <clipPath id="hexClip">
                       <polygon points="50,3 91,28 91,72 50,97 9,72 9,28" />
                     </clipPath>
+
                     <image
                       href={s}
                       width="100%"
@@ -167,6 +174,7 @@ export function HeroSection() {
                     text="Developer"
                   />
                 </div>
+
                 <div className="absolute -bottom-4 -left-4 z-10">
                   <FloatingElement
                     className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white"
@@ -174,32 +182,6 @@ export function HeroSection() {
                     text="Foodie"
                   />
                 </div>
-
-                {/* Decorative stars */}
-                {[...Array(5)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    style={{
-                      top: `${Math.random() * 100}%`,
-                      left: `${Math.random() * 100}%`,
-                      transform: `rotate(${Math.random() * 360}deg)`,
-                    }}
-                    animate={{
-                      scale: [1, 1.2, 1],
-                      opacity: [0.7, 1, 0.7],
-                    }}
-                    transition={{
-                      duration: Math.random() * 2 + 2,
-                      repeat: Number.POSITIVE_INFINITY,
-                      repeatType: "reverse",
-                      ease: "easeInOut",
-                      delay: Math.random() * 2,
-                    }}
-                  >
-                    <Star className="h-3 w-3 text-amber-400 fill-amber-400" />
-                  </motion.div>
-                ))}
               </div>
             </motion.div>
           </motion.div>
@@ -215,7 +197,7 @@ export function HeroSection() {
               variants={slideUp}
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 backdrop-blur-sm border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-300 mb-8"
             >
-              <Sparkles className="h-3.5 w-3.5 text-rose-500" />
+              <Code className="h-3.5 w-3.5 text-rose-500" />
               <span>Welcome to my portfolio</span>
             </motion.div>
 
@@ -224,6 +206,7 @@ export function HeroSection() {
               className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight text-slate-900 dark:text-white"
             >
               <span className="block mb-2">Hi, I'm</span>
+
               <div className="overflow-hidden">
                 <div className="flex">
                   {nameText.split("").map((letter, index) => (
@@ -260,32 +243,18 @@ export function HeroSection() {
 
             <motion.div variants={slideUp} className="flex flex-wrap gap-4 mb-12">
               <PrimaryButton href="#projects" text="View Projects" icon={<ArrowRight className="h-4 w-4" />} />
-              <SecondaryButton
-                href="#vlog"
-                text="Explore My Vlog"
-                icon={
-                  <svg
-                    className="w-4 h-4 text-rose-500"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
-                    ></path>
-                  </svg>
-                }
-              />
+
+              <SecondaryButton href="#vlog" text="Explore My Vlog" icon={<PlayCircle className="w-4 h-4" />} />
             </motion.div>
 
             <motion.div variants={slideUp} className="flex gap-4">
-              <SocialButton href="https://github.com" icon={<Github />} label="GitHub Profile" />
+              <SocialButton href="https://github.com/SinthiaSiddiqa" icon={<Github />} label="GitHub Profile" />
               <SocialButton href="https://linkedin.com" icon={<Linkedin />} label="LinkedIn Profile" />
-              <SocialButton href="https://youtube.com" icon={<Youtube />} label="YouTube Channel" />
+              <SocialButton
+                href="https://www.youtube.com/@SinthiaSpark"
+                icon={<Youtube />}
+                label="YouTube Channel"
+              />
               <SocialButton href="mailto:contact@example.com" icon={<Mail />} label="Email Me" />
             </motion.div>
           </motion.div>
@@ -299,6 +268,7 @@ export function HeroSection() {
         animate={{ opacity: 1, transition: { delay: 1.5 } }}
       >
         <span className="text-sm text-slate-500 dark:text-slate-400">Scroll to explore</span>
+
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Number.POSITIVE_INFINITY, duration: 1.5, ease: "easeInOut" }}
@@ -327,6 +297,7 @@ function PrimaryButton({ href, text, icon }) {
     >
       <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       <span className="absolute -inset-x-full inset-y-0 w-[200%] bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-shimmer" />
+
       <span className="relative z-10 flex items-center gap-2">
         {text}
         <motion.span
@@ -383,4 +354,3 @@ function FloatingElement({ className, icon, text }) {
     </motion.div>
   )
 }
-

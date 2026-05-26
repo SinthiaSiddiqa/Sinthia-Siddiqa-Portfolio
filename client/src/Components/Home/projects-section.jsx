@@ -2,7 +2,17 @@
 
 import { useRef, useEffect } from "react"
 import { motion, useAnimation, useInView } from "framer-motion"
-import { Github, Eye, Bookmark, Heart, Brain, Coffee, Database, ShoppingCart } from "lucide-react"
+import {
+  Github,
+  Eye,
+  Bookmark,
+  Brain,
+  Coffee,
+  Database,
+  ShoppingCart,
+  Smartphone,
+  Download,
+} from "lucide-react"
 
 export function ProjectsSection() {
   const controls = useAnimation()
@@ -38,7 +48,6 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" ref={ref} className="py-24 px-4 relative overflow-hidden">
-      {/* Animated background - keeping as is */}
       <div className="absolute inset-0 bg-gradient-to-t from-white/0 dark:from-slate-900/0 via-blue-500/5 dark:via-blue-500/5 to-white/0 dark:to-slate-900/0" />
       <div className="absolute top-1/3 right-1/4 w-64 h-64 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
       <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-gradient-to-br from-indigo-500/10 to-blue-500/10 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
@@ -73,75 +82,81 @@ export function ProjectsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           <ProjectCard
             title="FOOD Hunter"
-            description="A responsive food discovery platform that helps users find local restaurants and popular dishes. Features include restaurant listings, food categories, and user reviews."
+            description="A responsive food discovery platform that helps users explore foods, restaurants, categories, and popular dishes with a clean, user-friendly interface. This is where we sell spices, featuring different types of masalas and spices."
             tags={["HTML", "CSS", "Bootstrap", "JavaScript"]}
             link="https://github.com"
-            demoLink="https://example.com"
+            demoLink="https://sinthiasiddiqa.github.io/food-hunter/index.html"
             delay={0.1}
             variants={item}
             color="amber"
             icon={<ShoppingCart className="h-5 w-5" />}
-            image="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            image="https://res.cloudinary.com/dwj5oqpqz/image/upload/v1779805277/Screenshot_2026-05-26_202058_yd73bd.png"
           />
+
           <ProjectCard
-            title="Mental Health Platform"
-            description="A comprehensive mental health platform providing resources, self-assessment tools, and community support. Designed to raise awareness and provide accessible mental health information."
-            tags={["HTML", "CSS", "Tailwind CSS", "PHP", "MySQL", "JavaScript"]}
+            title="Appointment App - Soul Sync"
+            description="An appointment booking platform designed for smooth scheduling, service discovery, and user-friendly appointment management."
+            tags={["PHP", "MySQL", "HTML", "CSS", "JavaScript"]}
             link="https://github.com"
-            demoLink="https://example.com"
+            demoLink="https://soul-sync.infinityfree.me/"
             delay={0.2}
             variants={item}
             color="purple"
             icon={<Brain className="h-5 w-5" />}
-            image="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            image="https://res.cloudinary.com/dwj5oqpqz/image/upload/v1779804334/Screenshot_2026-05-26_200437_kaqbrj.png"
           />
+
           <ProjectCard
-            title="Student Management System"
-            description="A comprehensive student management system built with Java. Features include student registration, course enrollment, grade tracking, and attendance management with detailed reporting."
-            tags={["Java", "JavaFX", "MySQL", "JDBC"]}
+            title="Shop Wave E-commerce"
+            description="A modern e-commerce web application with product browsing, shopping flow, and a clean customer-focused buying experience."
+            tags={["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS"]}
             link="https://github.com"
-            demoLink="https://example.com"
+            demoLink="https://shop-wave-master-ybkjzs.free.laravel.cloud/"
             delay={0.3}
             variants={item}
             color="blue"
             icon={<Database className="h-5 w-5" />}
-            image="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            image="https://res.cloudinary.com/dwj5oqpqz/image/upload/v1779793658/Screenshot_2026-05-26_170722_gupyu6.png"
           />
+
           <ProjectCard
-            title="Recipe Recommendation System"
-            description="An intelligent recipe recommendation system using Python and machine learning. Suggests personalized recipes based on user preferences, dietary restrictions, and available ingredients."
-            tags={["Python", "Flask", "TensorFlow", "MongoDB"]}
-            link="https://github.com"
-            demoLink="https://example.com"
+            title="Nutrio Mobile App"
+            description="A cross-platform mobile app for iOS and Android focused on nutrition, healthy lifestyle tracking, and admin panel based content management."
+            tags={["Flutter", "Dart", "Firebase", "iOS", "Android"]}
+            link="https://github.com/SinthiaSiddiqa/nutrio"
+            demoLink="https://nutrio-admin.vercel.app/"
+            installLink="https://drive.google.com/drive/folders/1CuMDyY_2pTE6dUUGaHiLwUa7TbZDa0C0?usp=sharing"
             delay={0.4}
+            variants={item}
+            color="indigo"
+            icon={<Smartphone className="h-5 w-5" />}
+            image="https://res.cloudinary.com/dwj5oqpqz/image/upload/v1779805712/ChatGPT_Image_May_26_2026_08_28_14_PM_k854j1.png"
+          />
+
+          <ProjectCard
+            title="Magnet Theft"
+            description="A 2D game development project built with C++ and FreeGLUT. The game focuses on interactive gameplay, object movement, collision logic, and classic computer graphics concepts."
+            tags={["C++", "FreeGLUT", "OpenGL", "Game Development"]}
+            link="https://github.com/SinthiaSiddiqa/magnet-theft"
+            demoLink="https://github.com/SinthiaSiddiqa/magnet-theft"
+            delay={0.5}
             variants={item}
             color="rose"
             icon={<Coffee className="h-5 w-5" />}
-            image="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            image="https://res.cloudinary.com/dwj5oqpqz/image/upload/v1779805829/photo_2026-04-17_15-56-23_vfvcgy.jpg"
           />
+
           <ProjectCard
-            title="E-Learning Platform"
-            description="A feature-rich e-learning platform with course management, interactive quizzes, progress tracking, and certificate generation. Supports video lectures and discussion forums."
-            tags={["React", "Node.js", "Express", "MongoDB"]}
-            link="https://github.com"
-            demoLink="https://example.com"
-            delay={0.5}
+            title="Healix"
+            description="A health condition prediction chatbot that helps users understand possible health issues through an AI-powered chat experience using machine learning and a Python Flask backend."
+            tags={["Next.js", "Tailwind CSS", "React Icons", "Framer Motion", "Python", "Flask", "Machine Learning"]}
+            link="https://github.com/SinthiaSiddiqa/healix-chatbot"
+            demoLink="https://github.com/SinthiaSiddiqa/healix-chatbot"
+            delay={0.6}
             variants={item}
             color="emerald"
             icon={<Bookmark className="h-5 w-5" />}
-            image="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
-          />
-          <ProjectCard
-            title="Health Tracker App"
-            description="A comprehensive health and fitness tracking application. Monitors daily activities, nutrition, sleep patterns, and workout routines. Provides personalized insights and recommendations."
-            tags={["Flutter", "Dart", "Firebase", "Google Fit API"]}
-            link="https://github.com"
-            demoLink="https://example.com"
-            delay={0.6}
-            variants={item}
-            color="indigo"
-            icon={<Heart className="h-5 w-5" />}
-            image="https://images.unsplash.com/photo-1576678927484-cc907957088c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            image="https://res.cloudinary.com/dwj5oqpqz/image/upload/v1779806125/Screenshot_2026-05-26_203512_v099g8.png"
           />
         </div>
       </div>
@@ -149,22 +164,59 @@ export function ProjectsSection() {
   )
 }
 
-function ProjectCard({ title, description, tags, link, demoLink, delay = 0, variants, color, icon, image }) {
+function ProjectCard({
+  title,
+  description,
+  tags,
+  link,
+  demoLink,
+  installLink,
+  delay = 0,
+  variants,
+  color,
+  icon,
+  image,
+}) {
   const colorMap = {
-    blue: "text-blue-500 dark:text-blue-400 from-blue-500 to-blue-400 border-blue-200/30 dark:border-blue-500/30 hover:bg-blue-500/10 dark:hover:bg-blue-500/20",
-    indigo:
-      "text-indigo-500 dark:text-indigo-400 from-indigo-500 to-indigo-400 border-indigo-200/30 dark:border-indigo-500/30 hover:bg-indigo-500/10 dark:hover:bg-indigo-500/20",
-    purple:
-      "text-purple-500 dark:text-purple-400 from-purple-500 to-purple-400 border-purple-200/30 dark:border-purple-500/30 hover:bg-purple-500/10 dark:hover:bg-purple-500/20",
-    rose: "text-rose-500 dark:text-rose-400 from-rose-500 to-rose-400 border-rose-200/30 dark:border-rose-500/30 hover:bg-rose-500/10 dark:hover:bg-rose-500/20",
-    amber:
-      "text-amber-500 dark:text-amber-400 from-amber-500 to-amber-400 border-amber-200/30 dark:border-amber-500/30 hover:bg-amber-500/10 dark:hover:bg-amber-500/20",
-    emerald:
-      "text-emerald-500 dark:text-emerald-400 from-emerald-500 to-emerald-400 border-emerald-200/30 dark:border-emerald-500/30 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/20",
+    blue: {
+      text: "text-blue-500 dark:text-blue-400",
+      gradient: "from-blue-500 to-blue-400",
+      border: "border-blue-200/30 dark:border-blue-500/30",
+      hover: "hover:bg-blue-500/10 dark:hover:bg-blue-500/20",
+    },
+    indigo: {
+      text: "text-indigo-500 dark:text-indigo-400",
+      gradient: "from-indigo-500 to-indigo-400",
+      border: "border-indigo-200/30 dark:border-indigo-500/30",
+      hover: "hover:bg-indigo-500/10 dark:hover:bg-indigo-500/20",
+    },
+    purple: {
+      text: "text-purple-500 dark:text-purple-400",
+      gradient: "from-purple-500 to-purple-400",
+      border: "border-purple-200/30 dark:border-purple-500/30",
+      hover: "hover:bg-purple-500/10 dark:hover:bg-purple-500/20",
+    },
+    rose: {
+      text: "text-rose-500 dark:text-rose-400",
+      gradient: "from-rose-500 to-rose-400",
+      border: "border-rose-200/30 dark:border-rose-500/30",
+      hover: "hover:bg-rose-500/10 dark:hover:bg-rose-500/20",
+    },
+    amber: {
+      text: "text-amber-500 dark:text-amber-400",
+      gradient: "from-amber-500 to-amber-400",
+      border: "border-amber-200/30 dark:border-amber-500/30",
+      hover: "hover:bg-amber-500/10 dark:hover:bg-amber-500/20",
+    },
+    emerald: {
+      text: "text-emerald-500 dark:text-emerald-400",
+      gradient: "from-emerald-500 to-emerald-400",
+      border: "border-emerald-200/30 dark:border-emerald-500/30",
+      hover: "hover:bg-emerald-500/10 dark:hover:bg-emerald-500/20",
+    },
   }
 
   const colorClasses = colorMap[color] || colorMap.blue
-  const [textColorClass, gradientClass, borderColorClass, hoverBgClass] = colorClasses.split(" ")
 
   return (
     <motion.div
@@ -172,16 +224,17 @@ function ProjectCard({ title, description, tags, link, demoLink, delay = 0, vari
       whileHover={{ y: -5 }}
       className="h-full flex flex-col backdrop-blur-xl bg-white/30 dark:bg-slate-800/30 rounded-2xl border border-white/30 dark:border-slate-700/30 hover:border-blue-300/50 dark:hover:border-blue-500/30 transition-all duration-500 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/5 group overflow-hidden"
     >
-      {/* Project image */}
       <div className="relative h-48 overflow-hidden rounded-t-2xl">
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+
         <img
           src={image || "/placeholder.svg"}
           alt={title}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
+
         <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2">
-          <div className={`p-2 rounded-lg bg-white/20 backdrop-blur-md ${textColorClass}`}>{icon}</div>
+          <div className={`p-2 rounded-lg bg-white/20 backdrop-blur-md ${colorClasses.text}`}>{icon}</div>
           <h3 className="text-xl font-bold text-white">{title}</h3>
         </div>
       </div>
@@ -207,9 +260,14 @@ function ProjectCard({ title, description, tags, link, demoLink, delay = 0, vari
         </div>
       </div>
 
-      <div className="p-6 mt-auto border-t border-slate-200/30 dark:border-slate-700/30 flex gap-3">
+      <div className={`p-6 mt-auto border-t border-slate-200/30 dark:border-slate-700/30 grid gap-3 ${installLink ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2"}`}>
         <ProjectButton href={link} icon={<Github className="h-4 w-4" />} text="View Code" color={color} />
+
         <ProjectButton href={demoLink} icon={<Eye className="h-4 w-4" />} text="Live Demo" color={color} isOutline />
+
+        {installLink && (
+          <ProjectButton href={installLink} icon={<Download className="h-4 w-4" />} text="Install App" color={color} isOutline />
+        )}
       </div>
     </motion.div>
   )
@@ -217,20 +275,45 @@ function ProjectCard({ title, description, tags, link, demoLink, delay = 0, vari
 
 function ProjectButton({ href, icon, text, color, isOutline = false }) {
   const colorMap = {
-    blue: "from-blue-500 to-blue-400 text-blue-500 dark:text-blue-400 border-blue-200/30 dark:border-blue-500/30 hover:bg-blue-500/10 dark:hover:bg-blue-500/20",
-    indigo:
-      "from-indigo-500 to-indigo-400 text-indigo-500 dark:text-indigo-400 border-indigo-200/30 dark:border-indigo-500/30 hover:bg-indigo-500/10 dark:hover:bg-indigo-500/20",
-    purple:
-      "from-purple-500 to-purple-400 text-purple-500 dark:text-purple-400 border-purple-200/30 dark:border-purple-500/30 hover:bg-purple-500/10 dark:hover:bg-purple-500/20",
-    rose: "from-rose-500 to-rose-400 text-rose-500 dark:text-rose-400 border-rose-200/30 dark:border-rose-500/30 hover:bg-rose-500/10 dark:hover:bg-rose-500/20",
-    amber:
-      "from-amber-500 to-amber-400 text-amber-500 dark:text-amber-400 border-amber-200/30 dark:border-amber-500/30 hover:bg-amber-500/10 dark:hover:bg-amber-500/20",
-    emerald:
-      "from-emerald-500 to-emerald-400 text-emerald-500 dark:text-emerald-400 border-emerald-200/30 dark:border-emerald-500/30 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/20",
+    blue: {
+      text: "text-blue-500 dark:text-blue-400",
+      gradient: "from-blue-500 to-blue-400",
+      border: "border-blue-200/30 dark:border-blue-500/30",
+      hover: "hover:bg-blue-500/10 dark:hover:bg-blue-500/20",
+    },
+    indigo: {
+      text: "text-indigo-500 dark:text-indigo-400",
+      gradient: "from-indigo-500 to-indigo-400",
+      border: "border-indigo-200/30 dark:border-indigo-500/30",
+      hover: "hover:bg-indigo-500/10 dark:hover:bg-indigo-500/20",
+    },
+    purple: {
+      text: "text-purple-500 dark:text-purple-400",
+      gradient: "from-purple-500 to-purple-400",
+      border: "border-purple-200/30 dark:border-purple-500/30",
+      hover: "hover:bg-purple-500/10 dark:hover:bg-purple-500/20",
+    },
+    rose: {
+      text: "text-rose-500 dark:text-rose-400",
+      gradient: "from-rose-500 to-rose-400",
+      border: "border-rose-200/30 dark:border-rose-500/30",
+      hover: "hover:bg-rose-500/10 dark:hover:bg-rose-500/20",
+    },
+    amber: {
+      text: "text-amber-500 dark:text-amber-400",
+      gradient: "from-amber-500 to-amber-400",
+      border: "border-amber-200/30 dark:border-amber-500/30",
+      hover: "hover:bg-amber-500/10 dark:hover:bg-amber-500/20",
+    },
+    emerald: {
+      text: "text-emerald-500 dark:text-emerald-400",
+      gradient: "from-emerald-500 to-emerald-400",
+      border: "border-emerald-200/30 dark:border-emerald-500/30",
+      hover: "hover:bg-emerald-500/10 dark:hover:bg-emerald-500/20",
+    },
   }
 
   const colorClasses = colorMap[color] || colorMap.blue
-  const [gradientClass, textColorClass, borderColorClass, hoverBgClass] = colorClasses.split(" ")
 
   if (isOutline) {
     return (
@@ -238,7 +321,7 @@ function ProjectButton({ href, icon, text, color, isOutline = false }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-xl ${borderColorClass} ${textColorClass} border ${hoverBgClass} transition-all duration-300`}
+        className={`flex items-center justify-center gap-2 py-2 px-4 rounded-xl ${colorClasses.border} ${colorClasses.text} border ${colorClasses.hover} transition-all duration-300 text-sm font-medium`}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.98 }}
       >
@@ -253,7 +336,7 @@ function ProjectButton({ href, icon, text, color, isOutline = false }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-gradient-to-r ${gradientClass} text-white border-none transition-all duration-300`}
+      className={`flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-gradient-to-r ${colorClasses.gradient} text-white border-none transition-all duration-300 text-sm font-medium`}
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.98 }}
     >
@@ -262,4 +345,3 @@ function ProjectButton({ href, icon, text, color, isOutline = false }) {
     </motion.a>
   )
 }
-
