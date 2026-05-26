@@ -313,7 +313,7 @@ function ContactForm() {
                     ? "border-rose-500"
                     : "border-slate-200/50 dark:border-slate-600/50 focus:border-rose-300 dark:focus:border-rose-500"
                 } outline-none transition-all duration-300 text-slate-900 dark:text-white`}
-                placeholder="John Doe"
+                placeholder="Your name here"
                 disabled={isSubmitting}
               />
               {errors.name && <p className="text-rose-500 text-sm mt-1">{errors.name}</p>}
@@ -337,7 +337,7 @@ function ContactForm() {
                     ? "border-rose-500"
                     : "border-slate-200/50 dark:border-slate-600/50 focus:border-rose-300 dark:focus:border-rose-500"
                 } outline-none transition-all duration-300 text-slate-900 dark:text-white`}
-                placeholder="john.doe@example.com"
+                placeholder="your.email@example.com"
                 disabled={isSubmitting}
               />
               {errors.email && <p className="text-rose-500 text-sm mt-1">{errors.email}</p>}
