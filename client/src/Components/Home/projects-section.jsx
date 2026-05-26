@@ -122,7 +122,7 @@ export function ProjectsSection() {
           <ProjectCard
             title="Nutrio Mobile App"
             description="A cross-platform mobile app for iOS and Android focused on nutrition, healthy lifestyle tracking, and admin panel based content management."
-            tags={["Flutter", "Dart", "Firebase", "iOS", "Android"]}
+            tags={["Flutter", "Dart", "mongodb","React", "node js","express js", "iOS", "Android"]}
             link="https://github.com/SinthiaSiddiqa/nutrio"
             demoLink="https://nutrio-admin.vercel.app/"
             installLink="https://drive.google.com/drive/folders/1CuMDyY_2pTE6dUUGaHiLwUa7TbZDa0C0?usp=sharing"
